@@ -54,6 +54,8 @@ cleaning-service-checklist/
 ├── data.js                 # Packages, room tasks, add-ons, exclusions, and rules
 ├── script.js               # Rendering, mobile tabs, slider, and print interaction
 ├── styles.css              # Brand tokens, responsive layout, and print styles
+├── robots.txt              # Search-crawler access and sitemap discovery
+├── sitemap.xml             # GitHub Pages demo URL
 ├── scripts/validate.py     # Dependency-free repository checks
 ├── CONTRIBUTING.md
 ├── LICENSE

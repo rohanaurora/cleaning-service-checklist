@@ -11,7 +11,17 @@ from urllib.error import URLError
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-REQUIRED = ["index.html", "styles.css", "data.js", "script.js", "README.md", "LICENSE", "CONTRIBUTING.md"]
+REQUIRED = [
+    "index.html",
+    "styles.css",
+    "data.js",
+    "script.js",
+    "README.md",
+    "LICENSE",
+    "CONTRIBUTING.md",
+    "robots.txt",
+    "sitemap.xml",
+]
 
 class AuditParser(HTMLParser):
     def __init__(self) -> None:

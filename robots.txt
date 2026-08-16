@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rohanaurora.github.io/cleaning-service-checklist/sitemap.xml
