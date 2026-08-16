@@ -2,8 +2,6 @@
 
 A dependency-free, responsive checklist template for residential cleaning companies. It helps customers compare **Routine Clean**, **Deep Clean**, and **Move-In / Move-Out** services room by room.
 
-**Live demo:** https://rohanaurora.github.io/cleaning-service-checklist/
-
 **Original business implementation:** [Altitude Cleaning Crew's house-cleaning checklist](https://altitudecleaningcrew.com/checklist)
 
 ![Desktop preview of the open-source cleaning service checklist](docs/checklist-preview.png)
