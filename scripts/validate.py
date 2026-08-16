@@ -117,6 +117,23 @@ def main() -> int:
         fail("Print control is not wired", errors)
 
     source_url = "https://altitudecleaningcrew.com/checklist"
+    implementation_urls = [
+        "https://tidyandbrightcleaningco.com/",
+        "https://altitudecleaningcrew.com/",
+        "https://shinygoclean.com/",
+        "https://refinedservicesgroup.com/",
+    ]
+    for url in implementation_urls:
+        link_pattern = re.compile(
+            rf'<a\b(?=[^>]*href=["\']{re.escape(url)}["\'])(?=[^>]*target=["\']_blank["\'])(?=[^>]*rel=["\'][^"\']*noopener[^"\']*["\'])[^>]*>',
+            re.IGNORECASE,
+        )
+        match = link_pattern.search(html)
+        if not match:
+            fail(f"Missing accessible external implementation link: {url}", errors)
+        elif "nofollow" in match.group(0).lower():
+            fail(f"Implementation link must not use nofollow: {url}", errors)
+
     if source_url not in html or source_url not in readme:
         fail("Original live checklist attribution must appear in page and README", errors)
 
