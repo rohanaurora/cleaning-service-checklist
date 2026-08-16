@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An open-source, responsive cleaning-service checklist with package comparisons, add-ons, exclusions, and an interactive condition score.">
+  <meta name="theme-color" content="#173f35">
+  <title>Open-Source Cleaning Service Checklist</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to checklist</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="Cleaning Checklist home">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <span>Cleaning Checklist</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#services">Services</a>
+        <a href="#condition">Condition score</a>
+        <a href="#matrix">Room checklist</a>
+        <a href="#customize">Customize</a>
+      </nav>
+      <button class="print-button" id="print-checklist" type="button">Print checklist</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="shell hero-grid">
+        <div>
+          <p class="eyebrow">Open-source customer scope template</p>
+          <h1>Show customers exactly what each cleaning service includes.</h1>
+          <p class="hero-copy">A responsive HTML, CSS, and JavaScript checklist for residential cleaning companies. Compare routine, deep, and move-in/move-out service room by room.</p>
+          <div class="legend" aria-label="Checklist status legend">
+            <span><b class="dot included"></b> Included</span>
+            <span><b class="dot addon"></b> Add-on</span>
+            <span><b class="dot excluded"></b> Not included</span>
+          </div>
+          <p class="source-note">Based on the customer checklist used by <a href="https://altitudecleaningcrew.com/checklist" rel="noopener">Altitude Cleaning Crew in Reno, Nevada</a>.</p>
+        </div>
+        <aside class="hero-card" aria-labelledby="pricing-title">
+          <div class="icon-box" aria-hidden="true">$</div>
+          <p class="eyebrow">Example pricing policy</p>
+          <h2 id="pricing-title">Customers buy the clean, not the clock.</h2>
+          <p>Confirm the scope and price before service. If the home needs materially more work, stop and get approval before changing the plan.</p>
+          <div class="policy-box">
+            <strong>Template rule:</strong> let the customer keep the original scope and prioritize tasks, or approve additional service time at the rate configured for your business.
+          </div>
+          <p class="fine-print">Edit every price, policy, and service definition before using this template commercially.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section dark-section" aria-labelledby="walkthrough-title">
+      <div class="shell split">
+        <div>
+          <p class="eyebrow light">Before the appointment ends</p>
+          <h2 id="walkthrough-title">Walk through the clean while the team is still there.</h2>
+        </div>
+        <div class="dark-card">
+          <p class="process" aria-label="Checklist process">Checklist <span>→</span> Clean <span>→</span> Walkthrough <span>→</span> Approval <span>→</span> Done</p>
+          <p>Ask customers to review priority areas before departure. If something from the booked scope was missed, resolve it while the team is still on site whenever possible.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="shell">
+        <p class="eyebrow">Select a service</p>
+        <h2 id="services-title">Three service types for three different conditions.</h2>
+        <p class="section-intro">These example definitions are intentionally clear. Customize the language to match your operation.</p>
+        <div class="service-grid" id="service-cards"></div>
+      </div>
+    </section>
+
+    <section class="section soft-section" id="condition" aria-labelledby="condition-title">
+      <div class="shell split condition-grid">
+        <div>
+          <p class="eyebrow">Condition score</p>
+          <h2 id="condition-title">Help customers describe the home before quoting.</h2>
+          <p class="section-intro">Use the 1-10 slider as a conversation starter. Lower scores represent maintained homes. Higher scores prompt photos, custom review, or specialist work.</p>
+          <ul class="check-list compact">
+            <li>1-4: light or maintained condition</li>
+            <li>5: moderate buildup; a deep clean may fit</li>
+            <li>6-7: photos and custom review recommended</li>
+            <li>8-10: specialist or custom scope may be required</li>
+          </ul>
+        </div>
+        <div class="score-card">
+          <div class="score-top">
+            <div>
+              <p class="eyebrow">Try the score</p>
+              <h3>Condition <span id="score-heading">5</span></h3>
+            </div>
+            <output id="score-output" for="condition-score" aria-live="polite">5<span>/10</span></output>
+          </div>
+          <input id="condition-score" type="range" min="1" max="10" step="1" value="5" aria-label="Choose a condition score from 1 to 10">
+          <div class="range-labels"><span>Light</span><span>Specialist zone</span></div>
+          <div class="score-result" id="score-result" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="matrix" aria-labelledby="matrix-title">
+      <div class="shell">
+        <p class="eyebrow">Room-by-room comparison</p>
+        <h2 id="matrix-title">Included, add-on, or not included.</h2>
+        <p class="section-intro">Choose a service on smaller screens. Desktop shows all three packages side by side.</p>
+        <div class="service-tabs" id="service-tabs" role="tablist" aria-label="Choose service for mobile checklist"></div>
+        <p class="mobile-service-description" id="mobile-service-description"></p>
+        <div class="task-groups" id="task-groups"></div>
+      </div>
+    </section>
+
+    <section class="section sand-section" aria-label="Preparation, add-ons, and exclusions">
+      <div class="shell info-grid">
+        <article class="info-card">
+          <div class="icon-box" aria-hidden="true">✓</div>
+          <h2>Before arrival</h2>
+          <ul class="check-list" id="before-arrival"></ul>
+        </article>
+        <article class="info-card">
+          <div class="icon-box" aria-hidden="true">+</div>
+          <h2>Add-ons to quote separately</h2>
+          <ul class="check-list" id="add-ons"></ul>
+        </article>
+        <article class="info-card danger-card">
+          <div class="icon-box danger" aria-hidden="true">!</div>
+          <h2>Services outside this template</h2>
+          <ul class="check-list danger-list" id="exclusions"></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="rules-title">
+      <div class="shell">
+        <p class="eyebrow">Simple rules</p>
+        <h2 id="rules-title">Clear before the appointment. Clear when the team leaves.</h2>
+        <div class="rules-grid" id="rules"></div>
+      </div>
+    </section>
+
+    <section class="section customize-section" id="customize" aria-labelledby="customize-title">
+      <div class="shell customize-card">
+        <div>
+          <p class="eyebrow light">Make it yours</p>
+          <h2 id="customize-title">Copy, customize, and publish.</h2>
+          <p>All checklist content lives in <code>data.js</code>. Brand colors are CSS variables at the top of <code>styles.css</code>. No framework, build step, or external dependency is required.</p>
+        </div>
+        <a class="button light-button" href="https://github.com/rohanaurora/cleaning-service-checklist">View the source on GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <p>MIT-licensed open-source template.</p>
+      <p>Original implementation and live business example: <a href="https://altitudecleaningcrew.com/checklist" rel="noopener">Altitude Cleaning Crew cleaning checklist</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
